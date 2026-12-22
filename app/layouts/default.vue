@@ -33,6 +33,7 @@
     <div class="relative z-10">
       <!-- Navbar component -->
       <Navbar />
+      <HolidayPopup />
       
       <!-- Main content area with slot for page content -->
       <main class="pt-16">

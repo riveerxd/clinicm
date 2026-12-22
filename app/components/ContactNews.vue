@@ -10,6 +10,22 @@
           </div>
           
           <div class="space-y-6">
+            <!-- Christmas closure -->
+            <div v-if="holidayActive" class="flex items-center space-x-4 p-4 bg-blue-600 text-white rounded-2xl">
+              <div class="flex-shrink-0">
+                <div class="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                  </svg>
+                </div>
+              </div>
+              <div>
+                <h4 class="text-lg font-semibold">Otevírací doba o Vánocích</h4>
+                <p class="font-medium">{{ HOLIDAY_FROM }} až {{ HOLIDAY_TO }} zavřeno</p>
+                <p class="text-sm">Otevíráme v pondělí {{ HOLIDAY_REOPENS }}</p>
+              </div>
+            </div>
+
             <!-- Phone Contact -->
             <a 
               href="tel:+420241740815" 
@@ -127,7 +143,7 @@
 </template>
 
 <script setup>
-// Component logic can be added here if needed
+const { holidayActive } = useHolidayClosure()
 </script>
 
 <style scoped>
